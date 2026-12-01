@@ -24,12 +24,15 @@ export const personal: PersonalInfo = {
     "3+ years building responsive, scalable web applications with React, Next.js and TypeScript, delivering frontends for finance and AI document processing, retail POS SaaS, and advertising marketplace products.",
   location: "Hyderabad, Telangana, India",
   email: "srikanth.porandla02@gmail.com",
+  phone: { display: "+91 81794 34291", href: "tel:+918179434291" },
   yearsOfExperience: "3+ years",
   resumePath: "/resume/Srikanth-Porandla-Resume.pdf",
   resumeFileName: "Srikanth-Porandla-Resume.pdf",
-  // Add profiles here and they appear in the hero, contact section and footer.
-  // Example: { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle", kind: "linkedin" }
-  socials: [],
+  // Profiles appear in the hero, contact section, footer and structured data.
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/srikanth-porandla-358a82201", kind: "linkedin" },
+    { label: "GitHub", href: "https://github.com/isrikanthchintu", kind: "github" },
+  ],
 };
 
 export const navItems: NavItem[] = [

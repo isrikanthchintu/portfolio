@@ -13,6 +13,8 @@ export interface PersonalInfo {
   summary: string;
   location: string;
   email: string;
+  /** Optional. Shown in the contact section only; remove to hide it. */
+  phone?: { display: string; href: string };
   yearsOfExperience: string;
   resumePath: string;
   resumeFileName: string;

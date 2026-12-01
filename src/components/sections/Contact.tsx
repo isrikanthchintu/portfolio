@@ -1,4 +1,4 @@
-import { Download, Mail } from "lucide-react";
+import { Download, Mail, Phone } from "lucide-react";
 import { personal } from "@/data/portfolio";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ButtonLink } from "@/components/ui/Button";
@@ -53,7 +53,22 @@ export function Contact() {
           </ul>
         ) : null}
 
-        <p className="mt-8 text-muted">Based in {personal.location}.</p>
+        <p className="mt-8 text-muted">
+          Based in {personal.location}.
+          {personal.phone ? (
+            <>
+              {" "}You can also call me on{" "}
+              <a
+                href={personal.phone.href}
+                className="tnum inline-flex items-center gap-1 whitespace-nowrap text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-accent"
+              >
+                <Phone aria-hidden="true" className="size-4" />
+                {personal.phone.display}
+              </a>
+              .
+            </>
+          ) : null}
+        </p>
       </div>
     </Section>
   );

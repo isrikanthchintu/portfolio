@@ -76,7 +76,7 @@ The site reads Vercel's production URL at build time, so canonical links, the si
 
 Edit `src/data/portfolio.ts`. Every section renders from it.
 
-- **Add LinkedIn / GitHub:** add entries to `personal.socials`, e.g.
+- **LinkedIn / GitHub / other profiles:** edit `personal.socials`, e.g.
   `{ label: "LinkedIn", href: "https://www.linkedin.com/in/<handle>", kind: "linkedin" }`.
   They appear in the hero, contact section, footer and structured data.
 - **Project links:** add to a project's `links`, e.g.
@@ -88,4 +88,4 @@ Edit `src/data/portfolio.ts`. Every section renders from it.
 
 Replace `public/resume/Srikanth-Porandla-Resume.pdf` with the new file (same name), or change `personal.resumePath` and `personal.resumeFileName`.
 
-Note: the resume PDF includes a phone number. The website itself does not show it; if you don't want it downloadable either, upload a version without it.
+The phone number is shown in the contact section. To hide it, delete the `phone` line in `src/data/portfolio.ts`.

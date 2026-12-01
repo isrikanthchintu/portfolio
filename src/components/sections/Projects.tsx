@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { projects } from "@/data/portfolio";
 import { BrandIcon } from "@/components/ui/BrandIcon";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SkillBadge } from "@/components/ui/SkillBadge";
@@ -16,10 +17,10 @@ export function Projects() {
       />
       <div className="space-y-6">
         {projects.map((project) => (
+          <Reveal key={project.slug} effect="scale">
           <article
-            key={project.slug}
             aria-labelledby={`${project.slug}-title`}
-            className="rounded-lg border border-rule bg-surface p-6 sm:p-8 lg:p-10"
+            className="rounded-lg border border-rule bg-surface p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-ink/10 sm:p-8 lg:p-10"
           >
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
               <div>
@@ -36,14 +37,16 @@ export function Projects() {
                 <p className="mt-1 text-muted">{project.problem}</p>
 
                 {project.image ? (
-                  <Image
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    width={project.image.width}
-                    height={project.image.height}
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="mt-6 h-auto w-full rounded-md border border-rule"
-                  />
+                  <div className="mt-6 overflow-hidden rounded-md border border-rule">
+                    <Image
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      width={project.image.width}
+                      height={project.image.height}
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="h-auto w-full transition-transform duration-700 ease-out hover:scale-105"
+                    />
+                  </div>
                 ) : null}
 
                 {project.links.length > 0 ? (
@@ -86,6 +89,7 @@ export function Projects() {
               </div>
             </div>
           </article>
+          </Reveal>
         ))}
       </div>
     </Section>

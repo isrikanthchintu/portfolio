@@ -15,6 +15,8 @@ export interface PersonalInfo {
   email: string;
   /** Optional. Shown in the contact section only; remove to hide it. */
   phone?: { display: string; href: string };
+  /** Optional. Put the file in public/ and set src like "/profile.jpg"; initials show until then. */
+  photo?: { src: string; alt: string; width: number; height: number };
   yearsOfExperience: string;
   resumePath: string;
   resumeFileName: string;

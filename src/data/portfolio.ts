@@ -25,6 +25,12 @@ export const personal: PersonalInfo = {
   location: "Hyderabad, Telangana, India",
   email: "srikanth.porandla02@gmail.com",
   phone: { display: "+91 81794 34291", href: "tel:+918179434291" },
+  photo: {
+    src: "/profile.jpg",
+    alt: "Portrait of Srikanth Porandla in a navy shirt against a light grey background",
+    width: 1254,
+    height: 1254,
+  },
   yearsOfExperience: "3+ years",
   resumePath: "/resume/Srikanth-Porandla-Resume.pdf",
   resumeFileName: "Srikanth-Porandla-Resume.pdf",

@@ -1,4 +1,5 @@
 import { experience } from "@/data/portfolio";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SkillBadge } from "@/components/ui/SkillBadge";
@@ -9,7 +10,11 @@ export function Experience() {
       <SectionHeading id="experience" title="Experience" />
       <ol className="space-y-14">
         {experience.map((job) => (
-          <li key={`${job.company}-${job.startDate}`} className="grid gap-4 md:grid-cols-[14rem_1fr] md:gap-8">
+          <Reveal
+            as="li"
+            key={`${job.company}-${job.startDate}`}
+            className="grid gap-4 md:grid-cols-[14rem_1fr] md:gap-8"
+          >
             <div className="text-sm text-muted md:pt-1.5">
               <p className="tnum font-medium text-ink">
                 <time dateTime={job.startDate}>{job.start}</time> –{" "}
@@ -32,7 +37,7 @@ export function Experience() {
                 ))}
               </ul>
             </article>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

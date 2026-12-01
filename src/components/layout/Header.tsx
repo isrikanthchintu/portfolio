@@ -58,6 +58,7 @@ export function Header() {
           <MobileNavigation active={active} />
         </div>
       </div>
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-[-1px] h-0.5 bg-accent" />
     </header>
   );
 }

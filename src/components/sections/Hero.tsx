@@ -3,15 +3,20 @@ import type { CSSProperties } from "react";
 import { personal } from "@/data/portfolio";
 import { ButtonLink } from "@/components/ui/Button";
 import { BrandIcon } from "@/components/ui/BrandIcon";
+import { ProfilePhoto } from "@/components/ui/ProfilePhoto";
 import { LineItemsDemo } from "@/components/ui/LineItemsDemo";
 
 const coreStack = ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "REST APIs", "Tailwind CSS"];
 
 export function Hero() {
   return (
-    <section id="home" aria-labelledby="home-heading" className="relative scroll-mt-16">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28 lg:pt-24">
+    <section id="home" aria-labelledby="home-heading" className="relative scroll-mt-16 overflow-hidden">
+      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28 lg:pt-24">
         <div>
+          <div className="rise mb-6" style={{ "--i": 0 } as CSSProperties}>
+            <ProfilePhoto variant="avatar" priority />
+          </div>
           <h1 id="home-heading" className="rise font-display text-ink" style={{ "--i": 0 } as CSSProperties}>
             <span className="block text-[clamp(2.6rem,9vw,5.25rem)] font-bold leading-[0.95] tracking-[-0.035em]">
               {personal.name}

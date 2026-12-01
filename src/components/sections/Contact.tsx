@@ -3,12 +3,13 @@ import { personal } from "@/data/portfolio";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
 export function Contact() {
   return (
     <Section id="contact" className="pb-24 md:pb-32">
-      <div className="max-w-3xl">
+      <Reveal className="max-w-3xl">
         <h2 id="contact-heading" className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           Get in touch
         </h2>
@@ -43,7 +44,7 @@ export function Contact() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-rule bg-surface px-4 font-medium text-ink hover:border-ink"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-rule bg-surface px-4 font-medium text-ink transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-md active:scale-[0.97]"
                 >
                   <BrandIcon kind={s.kind} className="size-4" />
                   {s.label}
@@ -69,7 +70,7 @@ export function Contact() {
             </>
           ) : null}
         </p>
-      </div>
+      </Reveal>
     </Section>
   );
 }

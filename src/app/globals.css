@@ -14,6 +14,7 @@
   --accent-soft: #e2f0f1;
   --mark: #f6d76b;
   --danger: #b3261e;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
 
@@ -105,11 +106,82 @@ body {
   animation: marked 1.1s ease-out;
 }
 
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-reveal="left"][data-state="hidden"] {
+  transform: translateX(-28px);
+}
+
+[data-reveal="right"][data-state="hidden"] {
+  transform: translateX(28px);
+}
+
+[data-reveal="scale"][data-state="hidden"] {
+  transform: scale(0.96);
+}
+
+[data-reveal="fade"][data-state="hidden"] {
+  transform: none;
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(40% 50% at 78% 28%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 12% 80%, color-mix(in srgb, var(--mark) 16%, transparent), transparent 70%);
+  animation: drift 16s ease-in-out infinite;
+}
+
 dialog::backdrop {
   background: rgb(10 15 20 / 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .hero-glow {
+    display: none;
+  }
+  [data-reveal][data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
   html {
     scroll-behavior: auto;
   }

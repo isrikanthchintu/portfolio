@@ -1,4 +1,5 @@
 import { certifications, education } from "@/data/portfolio";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -7,7 +8,7 @@ export function Education() {
     <Section id="education">
       <SectionHeading id="education" title="Education and certifications" />
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
+        <Reveal>
           <h3 className="font-display text-xl font-semibold text-ink">Education</h3>
           <ul className="mt-5 divide-y divide-rule border-y border-rule">
             {education.map((e) => (
@@ -20,8 +21,8 @@ export function Education() {
               </li>
             ))}
           </ul>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={120}>
           <h3 className="font-display text-xl font-semibold text-ink">Certifications</h3>
           <ul className="mt-5 divide-y divide-rule border-y border-rule">
             {certifications.map((c) => (
@@ -31,7 +32,7 @@ export function Education() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

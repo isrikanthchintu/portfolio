@@ -60,7 +60,7 @@ export function LineItemsDemo() {
   }
 
   return (
-    <figure className="w-full rounded-lg border border-rule bg-surface shadow-[0_1px_0_var(--rule),0_12px_32px_-18px_rgb(23_32_51/0.35)]">
+    <figure className="glass w-full rounded-xl border">
       <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
         <p className="font-display text-base font-semibold text-ink">Invoice line items</p>
         <button

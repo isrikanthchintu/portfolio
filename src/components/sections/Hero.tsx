@@ -1,88 +1,110 @@
-import { Download, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import type { CSSProperties } from "react";
 import { personal } from "@/data/portfolio";
-import { ButtonLink } from "@/components/ui/Button";
 import { BrandIcon } from "@/components/ui/BrandIcon";
-import { ProfilePhoto } from "@/components/ui/ProfilePhoto";
-import { LineItemsDemo } from "@/components/ui/LineItemsDemo";
+import { ButtonLink } from "@/components/ui/Button";
+import { AvailabilityPill, PointerGlow, ScrollCue } from "@/components/ui/HeroAccents";
+import { HeroOrb } from "@/components/ui/HeroOrb";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { SplitText } from "@/components/ui/SplitText";
 
-const coreStack = ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "REST APIs", "Tailwind CSS"];
+const highlights = ["React.js", "Next.js", "JavaScript", "TypeScript", "Redux Toolkit", "REST APIs", "Tailwind CSS"];
+
+const rise = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function Hero() {
   return (
-    <section id="home" aria-labelledby="home-heading" className="relative scroll-mt-16 overflow-hidden">
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28 lg:pt-24">
-        <div>
-          <div className="rise mb-6" style={{ "--i": 0 } as CSSProperties}>
-            <ProfilePhoto variant="avatar" priority />
-          </div>
-          <h1 id="home-heading" className="rise font-display text-ink" style={{ "--i": 0 } as CSSProperties}>
-            <span className="block text-[clamp(2.6rem,9vw,5.25rem)] font-bold leading-[0.95] tracking-[-0.035em]">
-              {personal.name}
-            </span>
-            <span className="mt-4 block text-xl font-medium tracking-tight text-accent sm:text-2xl">
-              React.js developer and frontend engineer
-            </span>
-          </h1>
+    <section id="home" aria-labelledby="home-heading" className="relative min-h-dvh overflow-hidden">
+      <div aria-hidden="true" className="grain absolute inset-0" />
+      <PointerGlow />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-[16%] hidden h-[70%] w-[42%] lg:block"
+      >
+        <HeroOrb />
+      </div>
 
-          <p
-            className="rise mt-6 max-w-xl text-xl leading-snug text-ink sm:text-2xl"
-            style={{ "--i": 1 } as CSSProperties}
-          >
-            {personal.headline}
-          </p>
-          <p className="rise mt-4 max-w-xl text-muted" style={{ "--i": 2 } as CSSProperties}>
-            {personal.summary}
-          </p>
+      <div className="relative mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center px-5 pb-20 pt-24 sm:px-8">
+        <div className="rise" style={rise(0)}>
+          <AvailabilityPill />
+        </div>
 
-          <p className="rise mt-6 max-w-xl text-sm text-muted" style={{ "--i": 3 } as CSSProperties}>
-            Working with{" "}
-            <span className="font-medium text-ink">
-              {coreStack.slice(0, -1).join(", ")} and {coreStack.at(-1)}
-            </span>
-            .
-          </p>
+        <h1 id="home-heading" className="mt-6 font-display text-ink">
+          <span className="block text-[clamp(2.75rem,min(11vw,12vh),8.5rem)] font-bold leading-[0.9] tracking-[-0.045em]">
+            <SplitText text={personal.shortName} />
+          </span>
+          <span className="block text-[clamp(2.75rem,min(11vw,12vh),8.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-accent">
+            <SplitText text="Porandla" delay={0.15} />
+          </span>
+          <span className="rise mt-4 block text-lg font-medium tracking-tight text-muted sm:text-xl" style={rise(3)}>
+            React.js developer and frontend engineer
+          </span>
+        </h1>
 
-          <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ "--i": 4 } as CSSProperties}>
-            <ButtonLink href="#projects">View projects</ButtonLink>
-            <ButtonLink href={personal.resumePath} download={personal.resumeFileName} variant="secondary">
-              <Download aria-hidden="true" className="size-4" />
-              Download resume
+        <p className="rise mt-5 max-w-xl text-lg leading-snug text-ink sm:text-xl" style={rise(4)}>
+          {personal.headline}
+        </p>
+        <p className="rise mt-3 max-w-xl text-sm text-muted sm:text-base" style={rise(4)}>
+          {personal.summary}
+        </p>
+
+        <ul aria-label="Core technologies" className="rise mt-5 flex max-w-xl flex-wrap gap-2" style={rise(5)}>
+          {highlights.map((tech) => (
+            <li
+              key={tech}
+              className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface/60 px-3.5 py-1.5 text-sm text-ink"
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="rise mt-7 flex flex-wrap items-center gap-3" style={rise(6)}>
+          <Magnetic>
+            <ButtonLink href="#projects" data-cursor="Scroll">
+              Explore work
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+              />
             </ButtonLink>
-            <ButtonLink href="#contact" variant="ghost">
-              <Mail aria-hidden="true" className="size-4" />
+          </Magnetic>
+          <Magnetic>
+            <ButtonLink href="#contact" variant="secondary">
               Contact me
             </ButtonLink>
-          </div>
-
-          <div
-            className="rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted"
-            style={{ "--i": 5 } as CSSProperties}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin aria-hidden="true" className="size-4" />
-              {personal.location}
-            </span>
-            {personal.socials.map((s) => (
-              <a
-                key={s.href}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 hover:text-ink"
-              >
-                <BrandIcon kind={s.kind} className="size-4" />
-                {s.label}
-              </a>
-            ))}
-          </div>
+          </Magnetic>
+          <ButtonLink href={personal.resumePath} download={personal.resumeFileName} variant="ghost">
+            <Download aria-hidden="true" className="size-4" />
+            Resume
+          </ButtonLink>
         </div>
 
-        <div className="rise mx-auto w-full max-w-md lg:max-w-none" style={{ "--i": 3 } as CSSProperties}>
-          <LineItemsDemo />
+        <div
+          className="rise mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted [@media(min-width:1024px)_and_(max-height:820px)]:hidden"
+          style={rise(7)}
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin aria-hidden="true" className="size-4" />
+            {personal.location}
+          </span>
+          {personal.socials.map((s) => (
+            <a
+              key={s.href}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 items-center gap-1.5 transition-colors hover:text-accent"
+            >
+              <BrandIcon kind={s.kind} className="size-4" />
+              {s.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
         </div>
       </div>
+      <ScrollCue />
     </section>
   );
 }

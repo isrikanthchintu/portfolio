@@ -12,7 +12,7 @@ export function Section({ id, children, className }: SectionProps) {
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-16 border-t border-rule py-20 md:py-28", className)}
+      className={cn("scroll-mt-0 py-24 md:py-32", className)}
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">{children}</div>
     </section>

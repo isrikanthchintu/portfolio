@@ -3,20 +3,24 @@ import { Reveal } from "./Reveal";
 interface SectionHeadingProps {
   id: string;
   title: string;
+  eyebrow: string;
   intro?: string;
 }
 
-export function SectionHeading({ id, title, intro }: SectionHeadingProps) {
+export function SectionHeading({ id, title, eyebrow, intro }: SectionHeadingProps) {
   return (
-    <Reveal as="header" className="mb-10 max-w-2xl md:mb-14">
+    <Reveal as="header" className="mb-12 max-w-3xl md:mb-16">
+      <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+        <span aria-hidden="true" className="h-px w-8 bg-accent" />
+        {eyebrow}
+      </p>
       <h2
         id={`${id}-heading`}
-        className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+        className="font-display text-[clamp(2.25rem,6vw,4.25rem)] font-bold leading-[1] tracking-[-0.03em] text-ink"
       >
         {title}
       </h2>
-      <span aria-hidden="true" className="mt-3 block h-1 w-12 rounded-full bg-accent" />
-      {intro ? <p className="mt-4 text-lg text-muted">{intro}</p> : null}
+      {intro ? <p className="mt-5 max-w-xl text-lg text-muted">{intro}</p> : null}
     </Reveal>
   );
 }

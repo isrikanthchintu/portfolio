@@ -1,46 +1,42 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 
 type Effect = "up" | "left" | "right" | "scale" | "fade";
+type Tag = "div" | "header" | "li" | "section" | "article" | "h3";
 
 interface RevealProps {
   children: ReactNode;
-  as?: ElementType;
+  as?: Tag;
   effect?: Effect;
   delay?: number;
   className?: string;
 }
 
-export function Reveal({ children, as: Tag = "div", effect = "up", delay = 0, className }: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
+const tags = { div: motion.div, header: motion.header, li: motion.li, section: motion.section, article: motion.article, h3: motion.h3 };
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+const hidden: Record<Effect, { opacity: number; x?: number; y?: number; scale?: number; filter?: string }> = {
+  up: { opacity: 0, y: 32 },
+  left: { opacity: 0, x: -40 },
+  right: { opacity: 0, x: 40 },
+  scale: { opacity: 0, scale: 0.94, y: 16 },
+  fade: { opacity: 0 },
+};
 
-    el.dataset.state = "hidden";
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.dataset.state = "shown";
-        observer.disconnect();
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+export function Reveal({ children, as = "div", effect = "up", delay = 0, className }: RevealProps) {
+  const reduce = useReducedMotion();
+  const Component = tags[as];
 
   return (
-    <Tag
-      ref={ref}
-      data-reveal={effect}
+    <Component
       className={className}
-      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      initial={reduce ? false : hidden[effect]}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ type: "spring", stiffness: 90, damping: 18, mass: 0.9, delay: delay / 1000 }}
     >
       {children}
-    </Tag>
+    </Component>
   );
 }

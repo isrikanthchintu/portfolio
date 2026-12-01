@@ -4,30 +4,26 @@ import { Moon, Sun } from "lucide-react";
 
 function toggleTheme() {
   const root = document.documentElement;
-  const next = root.classList.contains("dark") ? "light" : "dark";
-  root.classList.toggle("dark", next === "dark");
+  const next = root.classList.contains("light") ? "dark" : "light";
+  root.classList.toggle("light", next === "light");
   try {
     localStorage.setItem("theme", next);
   } catch {
-    // Storage can be unavailable (private mode); the switch still applies for this visit.
+    return;
   }
 }
 
-/**
- * Icons and label are chosen by CSS from the `dark` class on <html>,
- * which an inline script sets before paint, so there is no flash or hydration mismatch.
- */
 export function ThemeToggle() {
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex size-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-ink/5"
+      className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/10"
     >
-      <Sun aria-hidden="true" className="hidden size-5 dark:block" />
-      <Moon aria-hidden="true" className="size-5 dark:hidden" />
-      <span className="sr-only dark:hidden">Switch to dark theme</span>
-      <span className="sr-only hidden dark:inline">Switch to light theme</span>
+      <Sun aria-hidden="true" className="size-5 light:hidden" />
+      <Moon aria-hidden="true" className="hidden size-5 light:block" />
+      <span className="sr-only light:hidden">Switch to light theme</span>
+      <span className="sr-only hidden light:inline">Switch to dark theme</span>
     </button>
   );
 }

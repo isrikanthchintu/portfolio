@@ -11,7 +11,7 @@ export async function Footer() {
   const buildYear = await getBuildYear();
 
   return (
-    <footer className="border-t border-rule bg-surface">
+    <footer className="border-t border-rule">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto]">
         <div>
           <p className="font-display text-lg font-semibold text-ink">{personal.name}</p>
@@ -26,7 +26,7 @@ export async function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-ink/5 hover:text-ink"
+                    className="inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-ink/10 hover:text-ink"
                   >
                     <BrandIcon kind={s.kind} />
                     <span className="sr-only">{s.label}</span>
@@ -37,7 +37,7 @@ export async function Footer() {
           ) : null}
         </div>
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-8 gap-y-1 text-sm sm:grid-cols-4 md:grid-cols-2">
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-1 text-sm sm:grid-cols-5 md:grid-cols-2">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} className="inline-flex min-h-9 items-center text-muted hover:text-ink">

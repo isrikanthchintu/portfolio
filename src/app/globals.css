@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
 
-/* Design tokens: cool paper and ink, deep teal accent, ledger-marker highlight. */
 :root {
-  --paper: #f4f6f8;
-  --surface: #ffffff;
-  --ink: #172033;
-  --muted: #4f5b6b;
-  --rule: #dbe1e7;
-  --accent: #0f6e78;
-  --accent-ink: #ffffff;
-  --accent-soft: #e2f0f1;
-  --mark: #f6d76b;
-  --danger: #b3261e;
+  --paper: #0b0d10;
+  --surface: #15181d;
+  --ink: #f2f3f5;
+  --muted: #969ba5;
+  --rule: rgb(255 255 255 / 0.09);
+  --glass: rgb(21 24 29 / 0.95);
+  --dots: rgb(255 255 255 / 0.05);
+  --accent-rgb: 143 168 224;
+  --accent: #8fa8e0;
+  --accent-ink: #0b1220;
+  --accent-soft: rgb(var(--accent-rgb) / 0.1);
+  --danger: #ff8a80;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-.dark {
-  --paper: #0e141b;
-  --surface: #151d26;
-  --ink: #e7ecf1;
-  --muted: #a3afbb;
-  --rule: #273341;
-  --accent: #5cc9d1;
-  --accent-ink: #062a2e;
-  --accent-soft: #163239;
-  --mark: #8a6d12;
-  --danger: #ff8a80;
-  color-scheme: dark;
+html.light {
+  --paper: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #0b0d10;
+  --muted: #565d68;
+  --rule: rgb(0 0 0 / 0.11);
+  --glass: rgb(255 255 255 / 0.95);
+  --dots: rgb(0 0 0 / 0.06);
+  --accent-rgb: 30 45 79;
+  --accent: #1e2d4f;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -41,15 +43,31 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-mark: var(--mark);
   --color-danger: var(--danger);
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -61,8 +79,8 @@ body {
 }
 
 ::selection {
-  background: var(--mark);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
@@ -75,27 +93,80 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* One orchestrated load sequence for the hero; nothing else animates on its own. */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: blur(0);
   }
 }
 
 .rise {
-  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.8s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
-/* Highlight a recalculated value, the way a reviewer marks a changed figure. */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--rule);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--accent) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-bar {
+  background: var(--accent);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-ui {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @keyframes marked {
   from {
-    background-color: var(--mark);
+    background-color: rgb(var(--accent-rgb) / 0.35);
   }
   to {
     background-color: transparent;
@@ -104,92 +175,4 @@ body {
 
 .marked {
   animation: marked 1.1s ease-out;
-}
-
-[data-reveal] {
-  transition:
-    opacity 0.7s var(--ease-out),
-    transform 0.7s var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal][data-state="hidden"] {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-[data-reveal="left"][data-state="hidden"] {
-  transform: translateX(-28px);
-}
-
-[data-reveal="right"][data-state="hidden"] {
-  transform: translateX(28px);
-}
-
-[data-reveal="scale"][data-state="hidden"] {
-  transform: scale(0.96);
-}
-
-[data-reveal="fade"][data-state="hidden"] {
-  transform: none;
-}
-
-.scroll-progress {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-@keyframes progress {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: progress linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3%, 4%, 0) scale(1.08);
-  }
-}
-
-.hero-glow {
-  background:
-    radial-gradient(40% 50% at 78% 28%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-    radial-gradient(30% 40% at 12% 80%, color-mix(in srgb, var(--mark) 16%, transparent), transparent 70%);
-  animation: drift 16s ease-in-out infinite;
-}
-
-dialog::backdrop {
-  background: rgb(10 15 20 / 0.45);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-progress,
-  .hero-glow {
-    display: none;
-  }
-  [data-reveal][data-state="hidden"] {
-    opacity: 1;
-    transform: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-  }
 }

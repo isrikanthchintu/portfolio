@@ -21,10 +21,10 @@ export function CopyEmailButton({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-rule bg-surface px-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-ink"
+        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.95rem] font-medium text-accent-ink transition-colors hover:bg-ink"
       >
         {status === "copied" ? (
-          <Check aria-hidden="true" className="size-4 text-accent" />
+          <Check aria-hidden="true" className="size-4" />
         ) : (
           <Copy aria-hidden="true" className="size-4" />
         )}

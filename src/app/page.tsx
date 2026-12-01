@@ -1,12 +1,11 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
-import { Education } from "@/components/sections/Education";
-import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
-import { Skills } from "@/components/sections/Skills";
 import { certifications, education, experience, personal, skillGroups } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
+
+export const instant = false;
 
 function personJsonLd() {
   const current = experience[0];
@@ -44,11 +43,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()).replace(/</g, "\\u003c") }}
       />
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
       <Projects />
-      <Education />
+      <About />
       <Contact />
     </>
   );

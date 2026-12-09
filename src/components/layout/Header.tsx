@@ -63,7 +63,7 @@ export function Header() {
                       href={`#${item.id}`}
                       aria-current={active === item.id ? "true" : undefined}
                       className={cn(
-                        "relative inline-flex min-h-10 items-center px-4 text-sm transition-colors",
+                        "relative isolate inline-flex min-h-10 items-center px-4 text-sm transition-colors",
                         active === item.id ? "text-accent-ink" : "text-muted hover:text-ink",
                       )}
                     >

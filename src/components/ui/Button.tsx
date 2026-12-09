@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -23,5 +23,22 @@ export function ButtonLink({ href, variant = "primary", className, children, ...
     <a href={href} className={cn(base, variants[variant], className)} {...rest}>
       {children}
     </a>
+  );
+}
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: Variant;
+  children: ReactNode;
+}
+
+export function Button({ variant = "primary", type = "button", className, children, ...rest }: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={cn(base, variants[variant], "disabled:cursor-not-allowed disabled:opacity-60", className)}
+      {...rest}
+    >
+      {children}
+    </button>
   );
 }

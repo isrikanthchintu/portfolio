@@ -1,11 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
-import { BackToTop } from "@/components/layout/BackToTop";
-import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/layout/CustomCursor";
-import { Header } from "@/components/layout/Header";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { personal } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -74,14 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${bricolage.variable} ${plex.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <Script id="theme-init" strategy="beforeInteractive">{themeScript}</Script>
-        <SmoothScroll />
-        <CustomCursor />
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <BackToTop />
+        {children}
       </body>
     </html>
   );

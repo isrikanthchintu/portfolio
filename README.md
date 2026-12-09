@@ -8,22 +8,29 @@ Personal portfolio for Srikanth Porandla, React.js developer and frontend engine
 - A working invoice line-item editor in the hero (edit a quantity, totals recalculate, invalid input is flagged)
 - Light and dark themes, following the system setting until changed, saved per browser with no flash on load
 - Sticky header with scroll-aware active section; accessible mobile menu built on the native `<dialog>`
-- Resume download, mailto contact and copy-email button (no backend or form service needed)
+- Resume download, mailto contact and copy-email button
+- Contact form saved to Supabase with email notifications through Resend, validation, rate limiting and spam protection
+- Privacy-friendly visitor analytics (no cookies, no IP addresses stored)
+- Private admin dashboard at `/admin`: visitor trends, devices, top pages, referrers, and enquiry management with search, status updates, delete and CSV export
 - SEO: metadata, canonical URL, Open Graph and X cards, generated 1200×630 share image, `sitemap.xml`, `robots.txt`, Schema.org `Person` JSON-LD
 - Custom 404 and error pages, back-to-top button, skip link, visible focus styles, reduced-motion support
 - Self-hosted fonts (Bricolage Grotesque, IBM Plex Sans) — no runtime requests to Google Fonts
 
 ## Tech stack
 
-Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict), Tailwind CSS 4, Lucide React. No other runtime dependencies.
+Next.js 16 (App Router, Cache Components, Route Handlers, Proxy), React 19, TypeScript (strict), Tailwind CSS 4, Lucide React, Supabase (Postgres + Auth) and Resend. Tests use Vitest.
+
+Backend setup, environment variables, API reference and testing: see [docs/BACKEND.md](docs/BACKEND.md).
 
 ## Project structure
 
 ```text
 src/
   app/
-    layout.tsx            Fonts, metadata, theme script, header/footer
-    page.tsx              Sections + JSON-LD
+    layout.tsx            Fonts, metadata, theme script
+    (site)/               Public pages: layout (header/footer, analytics), page (sections + JSON-LD)
+    admin/                Private dashboard and login
+    api/                  Analytics, contact and admin endpoints
     globals.css           Design tokens (light/dark) and base styles
     not-found.tsx, error.tsx
     opengraph-image.tsx   Generated social share image
@@ -46,6 +53,7 @@ Requires Node.js 20.9 or later.
 
 ```bash
 npm install
+cp .env.example .env.local   # then fill in the values (docs/BACKEND.md)
 npm run dev          # http://localhost:3000
 ```
 
@@ -56,7 +64,8 @@ npm run typecheck    # TypeScript
 npm run lint         # ESLint
 npm run build        # production build
 npm start            # serve the production build
-npm run check        # all of the above except start
+npm test             # unit tests (Vitest)
+npm run check        # typecheck, lint, tests and build
 ```
 
 ## Deploy to Vercel (free Hobby plan)
@@ -67,7 +76,7 @@ npm run check        # all of the above except start
    git push -u origin main
    ```
 2. Sign in at vercel.com with GitHub, choose **Add New → Project**, and import the repository.
-3. Keep the detected defaults (framework: Next.js, build command `next build`). No environment variables are required.
+3. Keep the detected defaults (framework: Next.js, build command `next build`). Add the environment variables listed in `.env.example` (see [docs/BACKEND.md](docs/BACKEND.md)); without them the portfolio still works, but the contact form, analytics and dashboard stay disabled.
 4. Click **Deploy**. Vercel gives you a `https://<project>.vercel.app` URL.
 
 The site reads Vercel's production URL at build time, so canonical links, the sitemap and social previews use the real domain automatically. If you later add a custom domain, set `NEXT_PUBLIC_SITE_URL` in Vercel → Project → Settings → Environment Variables and redeploy.

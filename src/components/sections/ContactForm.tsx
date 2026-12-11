@@ -1,9 +1,11 @@
 "use client";
 
-import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
+import { CircleCheck, LoaderCircle, Send } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { TextAreaField, TextField } from "@/components/ui/FormField";
+import { HoneypotField } from "@/components/ui/HoneypotField";
 import { CONTACT_LIMITS } from "@/lib/contact/validation";
 import { contactFieldId, useContactForm } from "@/hooks/useContactForm";
 
@@ -31,8 +33,8 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="card flex flex-col items-start gap-4 rounded-3xl p-6 sm:p-8" role="status" aria-live="polite">
-        <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-accent">
+      <div className="card pad-card flex flex-col items-start gap-4 rounded-card" role="status" aria-live="polite">
+        <span className="grid size-12 place-items-center rounded-full bg-success/10 text-success">
           <CircleCheck aria-hidden="true" className="size-6" />
         </span>
         <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">Message sent</h3>
@@ -51,7 +53,7 @@ export function ContactForm() {
       noValidate={hydrated}
       aria-labelledby="contact-form-heading"
       aria-busy={submitting}
-      className="card relative flex flex-col gap-5 rounded-3xl p-6 sm:p-8"
+      className="card pad-card relative flex flex-col gap-5 rounded-card"
     >
       <div>
         <h3 id="contact-form-heading" className="font-display text-2xl font-semibold tracking-tight text-ink">
@@ -62,12 +64,7 @@ export function ContactForm() {
         </p>
       </div>
 
-      {showErrorBanner ? (
-        <div role="alert" className="flex items-start gap-2 rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-danger" />
-          {feedback}
-        </div>
-      ) : null}
+      {showErrorBanner ? <Alert>{feedback}</Alert> : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField
@@ -143,21 +140,10 @@ export function ContactForm() {
         disabled={submitting}
       />
 
-      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor="contact-website">Website</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(event) => setHoneypot(event.target.value)}
-        />
-      </div>
+      <HoneypotField id="contact-website" value={honeypot} onChange={setHoneypot} />
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={submitting} data-cursor="Let's talk">
+        <Button type="submit" disabled={submitting} data-cursor="Let's talk" className="max-sm:w-full">
           {submitting ? (
             <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
           ) : (

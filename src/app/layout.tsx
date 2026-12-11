@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { personal } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -67,9 +68,9 @@ const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light')
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bricolage.variable} ${plex.variable} antialiased`} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive">{themeScript}</Script>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

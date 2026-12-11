@@ -102,7 +102,7 @@ export function TrendChart({ points, metric }: TrendChartProps) {
   return (
     <div
       ref={containerRef}
-      className="relative w-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+      className="relative w-full rounded-inset focus-visible:outline-offset-4"
       tabIndex={0}
       role="group"
       aria-label={`Daily ${TREND_METRIC_LABELS[metric].toLowerCase()} chart. Use the left and right arrow keys to read each day.`}
@@ -141,7 +141,7 @@ export function TrendChart({ points, metric }: TrendChartProps) {
                 y={geometry.y(tick)}
                 textAnchor="end"
                 dominantBaseline="middle"
-                className="fill-muted text-[11px] tnum"
+                className="fill-muted text-2xs tnum"
               >
                 {formatCount(tick)}
               </text>
@@ -155,7 +155,7 @@ export function TrendChart({ points, metric }: TrendChartProps) {
                 x={geometry.x(i)}
                 y={HEIGHT - 8}
                 textAnchor={i === 0 && points.length > 1 ? "start" : i === last && points.length > 1 ? "end" : "middle"}
-                className="fill-muted text-[11px]"
+                className="fill-muted text-2xs"
               >
                 {formatDayLabel(p.date)}
               </text>
@@ -173,7 +173,7 @@ export function TrendChart({ points, metric }: TrendChartProps) {
                 x={geometry.coords[last][0] - 8}
                 y={geometry.coords[last][1] - 10}
                 textAnchor="end"
-                className="fill-ink text-[12px] font-semibold tnum"
+                className="fill-ink text-xs font-semibold tnum"
               >
                 {formatCount(points[last][metric])}
               </text>
@@ -202,7 +202,7 @@ export function TrendChart({ points, metric }: TrendChartProps) {
 
       {active ? (
         <div
-          className="glass pointer-events-none absolute top-2 z-10 min-w-40 rounded-xl border px-3 py-2 text-sm shadow-lg"
+          className="glass pointer-events-none absolute top-2 z-(--z-raised) min-w-40 rounded-inset border px-3 py-2 text-sm shadow-overlay"
           style={tooltipAlignRight ? { right: width - tooltipLeft + 12 } : { left: tooltipLeft + 12 }}
         >
           <p className="text-xs text-muted">{formatDayLabel(active.date, true)}</p>
@@ -232,7 +232,7 @@ export function TrendChart({ points, metric }: TrendChartProps) {
 
 export function TrendTable({ points }: { points: DailyPoint[] }) {
   return (
-    <div className="max-h-80 overflow-auto rounded-xl border border-rule">
+    <div className="max-h-80 overflow-auto rounded-inset border border-rule">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">Daily visitors and page views</caption>
         <thead className="sticky top-0 bg-surface text-muted">

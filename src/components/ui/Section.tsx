@@ -9,12 +9,8 @@ interface SectionProps {
 
 export function Section({ id, children, className }: SectionProps) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-0 py-24 md:py-32", className)}
-    >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">{children}</div>
+    <section id={id} aria-labelledby={`${id}-heading`} className={cn("section-y", className)}>
+      <div className="container-page">{children}</div>
     </section>
   );
 }

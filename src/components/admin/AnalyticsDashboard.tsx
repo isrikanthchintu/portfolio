@@ -2,6 +2,8 @@
 
 import { CalendarDays, CalendarRange, Eye, RotateCw, Sun, Users } from "lucide-react";
 import { useCallback, useState } from "react";
+import { Alert } from "@/components/ui/Alert";
+import { Button } from "@/components/ui/Button";
 import { useAdminResource } from "@/hooks/useAdminResource";
 import { formatCount, formatDayLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -9,6 +11,7 @@ import { fetchAnalytics } from "@/services/adminService";
 import { ANALYTICS_RANGES, type AnalyticsRange, type AnalyticsSummary } from "@/types/admin";
 import { ErrorState, LoadingState } from "./AsyncStates";
 import { BarList } from "./BarList";
+import { PageHeader } from "./PageHeader";
 import { Panel } from "./Panel";
 import { SegmentedControl } from "./SegmentedControl";
 import { StatTile } from "./StatTile";
@@ -40,39 +43,30 @@ export function AnalyticsDashboard() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Overview</h1>
-          <p className="mt-1 text-sm text-muted">
-            {data
-              ? `${formatDayLabel(data.range.from)} – ${formatDayLabel(data.range.to)} · ${data.range.timeZone}`
-              : "Visitor analytics for your portfolio"}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <SegmentedControl label="Date range" options={RANGE_OPTIONS} value={range} onChange={setRange} />
-          <button
-            type="button"
-            onClick={reload}
-            disabled={loading}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-rule text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
-          >
-            <RotateCw aria-hidden="true" className={cn("size-4", loading && "animate-spin")} />
-            <span className="sr-only">Refresh analytics</span>
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        title="Overview"
+        description={
+          data
+            ? `${formatDayLabel(data.range.from)} – ${formatDayLabel(data.range.to)} · ${data.range.timeZone}`
+            : "Visitor analytics for your portfolio"
+        }
+        actions={
+          <>
+            <SegmentedControl label="Date range" options={RANGE_OPTIONS} value={range} onChange={setRange} />
+            <Button variant="secondary" size="icon" onClick={reload} disabled={loading}>
+              <RotateCw aria-hidden="true" className={cn("size-4", loading && "animate-spin")} />
+              <span className="sr-only">Refresh analytics</span>
+            </Button>
+          </>
+        }
+      />
 
-      {!data && loading ? <LoadingState label="Loading analytics…" className="card min-h-80 rounded-3xl" /> : null}
-      {!data && error ? <ErrorState message={error.message} onRetry={reload} className="card min-h-80 rounded-3xl" /> : null}
+      {!data && loading ? <LoadingState label="Loading analytics…" className="card min-h-80 rounded-card" /> : null}
+      {!data && error ? <ErrorState message={error.message} onRetry={reload} className="card min-h-80 rounded-card" /> : null}
 
       {data ? (
         <div className={cn("flex flex-col gap-6 transition-opacity", loading && "opacity-60")} aria-busy={loading}>
-          {error ? (
-            <p role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink">
-              Couldn&apos;t refresh: {error.message} Showing the last loaded data.
-            </p>
-          ) : null}
+          {error ? <Alert>Couldn&apos;t refresh: {error.message} Showing the last loaded data.</Alert> : null}
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
             <StatTile label="Today's visitors" value={data.visitors.today} icon={Sun} caption="Since midnight" emphasis />

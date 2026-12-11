@@ -12,7 +12,7 @@ interface PanelProps {
 export function Panel({ title, description, actions, className, children }: PanelProps) {
   const headingId = `panel-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
-    <section aria-labelledby={headingId} className={cn("card flex min-w-0 flex-col rounded-3xl p-5 sm:p-6", className)}>
+    <section aria-labelledby={headingId} className={cn("card pad-card-sm flex min-w-0 flex-col rounded-card", className)}>
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id={headingId} className="font-display text-lg font-semibold tracking-tight text-ink">

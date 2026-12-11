@@ -2,7 +2,9 @@
 
 import { Download, Menu, X } from "lucide-react";
 import { useRef } from "react";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { navItems, personal } from "@/data/portfolio";
+import { trackAttributes } from "@/lib/tracking/events";
 import { cn } from "@/lib/utils";
 
 export function MobileNavigation({ active }: { active: string }) {
@@ -13,16 +15,17 @@ export function MobileNavigation({ active }: { active: string }) {
 
   return (
     <>
-      <button
-        type="button"
+      <Button
+        variant="subtle"
+        size="icon"
         onClick={open}
         aria-haspopup="dialog"
         aria-controls="mobile-nav"
-        className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-ink/10 md:hidden"
+        className="md:hidden"
       >
         <Menu aria-hidden="true" className="size-6" />
         <span className="sr-only">Open menu</span>
-      </button>
+      </Button>
 
       <dialog
         id="mobile-nav"
@@ -33,19 +36,15 @@ export function MobileNavigation({ active }: { active: string }) {
           // A click on the backdrop lands on the dialog element itself.
           if (e.target === e.currentTarget) close();
         }}
-        className="m-0 ml-auto h-dvh max-h-none w-[min(22rem,100%)] max-w-none border-l border-rule bg-paper p-0 text-ink"
+        className="drawer max-w-drawer"
       >
         <div className="flex h-full flex-col px-6 pb-8 pt-4">
-          <div className="flex items-center justify-between">
-            <span className="font-display text-lg font-semibold">{personal.name}</span>
-            <button
-              type="button"
-              onClick={close}
-              className="inline-flex size-11 items-center justify-center rounded-md hover:bg-ink/10"
-            >
+          <div className="flex items-center justify-between gap-3">
+            <span className="truncate font-display text-lg font-semibold">{personal.name}</span>
+            <Button variant="subtle" size="icon" onClick={close}>
               <X aria-hidden="true" className="size-6" />
               <span className="sr-only">Close menu</span>
-            </button>
+            </Button>
           </div>
           <nav aria-label="Mobile" className="mt-8">
             <ul className="space-y-1">
@@ -56,7 +55,7 @@ export function MobileNavigation({ active }: { active: string }) {
                     onClick={close}
                     aria-current={active === item.id ? "true" : undefined}
                     className={cn(
-                      "flex min-h-12 items-center rounded-md px-3 font-display text-xl",
+                      "flex min-h-12 items-center rounded-inset px-4 font-display text-xl transition-colors",
                       active === item.id ? "bg-accent text-accent-ink" : "text-ink hover:bg-ink/5",
                     )}
                   >
@@ -66,14 +65,15 @@ export function MobileNavigation({ active }: { active: string }) {
               ))}
             </ul>
           </nav>
-          <a
+          <ButtonLink
             href={personal.resumePath}
             download={personal.resumeFileName}
-            className="mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-4 font-medium text-accent-ink"
+            {...trackAttributes("resume_download", { location: "mobile_nav" })}
+            className="mt-auto w-full"
           >
             <Download aria-hidden="true" className="size-5" />
             Download resume
-          </a>
+          </ButtonLink>
         </div>
       </dialog>
     </>

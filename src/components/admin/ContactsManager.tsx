@@ -2,6 +2,9 @@
 
 import { ChevronLeft, ChevronRight, CircleAlert, Download, LoaderCircle, RotateCw, Search } from "lucide-react";
 import { type ChangeEvent, useCallback, useMemo, useState } from "react";
+import { Alert } from "@/components/ui/Alert";
+import { Button } from "@/components/ui/Button";
+import { controlStyles } from "@/components/ui/FormField";
 import { useAdminResource } from "@/hooks/useAdminResource";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { formatCount, formatDateTime, formatRelative } from "@/lib/format";
@@ -17,6 +20,7 @@ import {
 } from "@/types/admin";
 import { EmptyState, ErrorState, LoadingState } from "./AsyncStates";
 import { ContactDetailDialog } from "./ContactDetailDialog";
+import { PageHeader } from "./PageHeader";
 import { SegmentedControl } from "./SegmentedControl";
 import { StatusBadge } from "./StatusBadge";
 
@@ -119,41 +123,28 @@ export function ContactsManager() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Enquiries</h1>
-          <p className="mt-1 text-sm text-muted">
-            {data ? `${formatCount(data.total)} ${data.total === 1 ? "request" : "requests"} match your filters` : "Messages sent through the contact form"}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={reload}
-            disabled={loading}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-rule text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
-          >
-            <RotateCw aria-hidden="true" className={cn("size-4", loading && "animate-spin")} />
-            <span className="sr-only">Refresh enquiries</span>
-          </button>
-          <button
-            type="button"
-            onClick={exportCsv}
-            disabled={exporting || !data || data.total === 0}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-ink transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {exporting ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Download aria-hidden="true" className="size-4" />}
-            Export CSV
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        title="Enquiries"
+        description={
+          data
+            ? `${formatCount(data.total)} ${data.total === 1 ? "request" : "requests"} match your filters`
+            : "Messages sent through the contact form"
+        }
+        actions={
+          <>
+            <Button variant="secondary" size="icon" onClick={reload} disabled={loading}>
+              <RotateCw aria-hidden="true" className={cn("size-4", loading && "animate-spin")} />
+              <span className="sr-only">Refresh enquiries</span>
+            </Button>
+            <Button size="sm" onClick={exportCsv} disabled={exporting || !data || data.total === 0}>
+              {exporting ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Download aria-hidden="true" className="size-4" />}
+              Export CSV
+            </Button>
+          </>
+        }
+      />
 
-      {exportError ? (
-        <p role="alert" className="flex items-center gap-2 rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm">
-          <CircleAlert aria-hidden="true" className="size-4 text-danger" />
-          {exportError}
-        </p>
-      ) : null}
+      {exportError ? <Alert>{exportError}</Alert> : null}
 
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <label className="relative block w-full md:max-w-sm">
@@ -165,21 +156,21 @@ export function ContactsManager() {
             onChange={handleSearch}
             placeholder="Search name, email, subject or message"
             maxLength={100}
-            className="min-h-11 w-full rounded-full border border-rule bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+            className={cn(controlStyles, "min-h-11 rounded-full border-rule pl-10 pr-4 text-sm")}
           />
         </label>
-        <div className="overflow-x-auto">
+        <div className="-mx-1 overflow-x-auto px-1 pb-1">
           <SegmentedControl label="Filter by status" options={STATUS_FILTER_OPTIONS} value={statusFilter} onChange={handleStatusFilter} />
         </div>
       </div>
 
-      <div className="card overflow-hidden rounded-3xl">
+      <div className="card overflow-hidden rounded-card">
         {!data && loading ? <LoadingState label="Loading enquiries…" /> : null}
         {!data && error ? <ErrorState message={error.message} onRetry={reload} /> : null}
         {data && error ? (
-          <p role="alert" className="border-b border-rule bg-danger/10 px-5 py-3 text-sm">
+          <Alert layout="flush">
             Couldn&apos;t refresh: {error.message}
-          </p>
+          </Alert>
         ) : null}
 
         {data && data.rows.length === 0 ? (
@@ -205,7 +196,7 @@ export function ContactsManager() {
               </thead>
               <tbody>
                 {data.rows.map((contact) => (
-                  <tr key={contact.id} className="border-b border-rule last:border-b-0 hover:bg-ink/[0.03]">
+                  <tr key={contact.id} className="border-b border-rule transition-colors last:border-b-0 hover:bg-ink/5">
                     <td className="max-w-56 px-5 py-4">
                       <p className="truncate font-medium text-ink">{contact.name}</p>
                       <p className="truncate text-muted">{contact.email}</p>
@@ -228,13 +219,9 @@ export function ContactsManager() {
                       </time>
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedId(contact.id)}
-                        className="inline-flex min-h-9 items-center rounded-full border border-rule px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-                      >
+                      <Button variant="secondary" size="sm" onClick={() => setSelectedId(contact.id)}>
                         View<span className="sr-only"> enquiry from {contact.name}</span>
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -247,7 +234,7 @@ export function ContactsManager() {
                   <button
                     type="button"
                     onClick={() => setSelectedId(contact.id)}
-                    className="flex w-full flex-col gap-2 px-5 py-4 text-left hover:bg-ink/[0.03]"
+                    className="flex w-full flex-col gap-2 px-5 py-4 text-left transition-colors hover:bg-ink/5 focus-visible:-outline-offset-2"
                   >
                     <span className="flex w-full items-start justify-between gap-3">
                       <span className="min-w-0">
@@ -273,27 +260,27 @@ export function ContactsManager() {
             <span className="tnum text-ink">{formatCount(data.total)}</span>
           </p>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page <= 1 || loading}
-              className="inline-flex min-h-10 items-center gap-1 rounded-full border border-rule px-4 transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronLeft aria-hidden="true" className="size-4" />
-              Previous
-            </button>
+              <span className="max-sm:sr-only">Previous</span>
+            </Button>
             <span className="tnum px-2 text-muted" aria-current="page">
               Page {page} of {totalPages}
             </span>
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page >= totalPages || loading}
-              className="inline-flex min-h-10 items-center gap-1 rounded-full border border-rule px-4 transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Next
+              <span className="max-sm:sr-only">Next</span>
               <ChevronRight aria-hidden="true" className="size-4" />
-            </button>
+            </Button>
           </div>
         </nav>
       ) : null}

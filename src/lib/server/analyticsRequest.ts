@@ -8,7 +8,7 @@ export interface PageViewInput {
 
 export const PAGE_VIEW_DEDUPE_MINUTES = 30;
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const BOT_PATTERN =
   /bot|crawl|spider|slurp|scrape|fetch|headless|lighthouse|pagespeed|preview|monitor|uptime|curl|wget|python-requests|axios|node-fetch|go-http-client|okhttp|java\/|httpclient|facebookexternalhit|embedly|vercel-screenshot|playwright|puppeteer|phantomjs/i;
 const TABLET_PATTERN = /ipad|tablet|playbook|silk|kindle|nexus (?:7|9|10)|sm-t\d|tab(?:\s|-)?\d/i;

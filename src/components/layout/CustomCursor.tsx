@@ -38,7 +38,7 @@ export function CustomCursor() {
     <motion.div
       aria-hidden="true"
       style={{ x: sx, y: sy }}
-      className="cursor-ui pointer-events-none fixed left-0 top-0 z-[60]"
+      className="cursor-ui pointer-events-none fixed left-0 top-0 z-(--z-cursor)"
     >
       <motion.div
         animate={{ scale: visible ? 1 : 0, opacity: visible ? 1 : 0 }}
@@ -48,7 +48,7 @@ export function CustomCursor() {
         <motion.span
           animate={label ? { width: "auto", height: 34, paddingInline: 14 } : { width: 10, height: 10, paddingInline: 0 }}
           transition={{ type: "spring", stiffness: 380, damping: 30 }}
-          className="flex items-center justify-center whitespace-nowrap rounded-full bg-accent text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-accent-ink"
+          className="flex items-center justify-center whitespace-nowrap rounded-full bg-accent text-2xs font-semibold uppercase tracking-label text-accent-ink"
         >
           {label}
         </motion.span>

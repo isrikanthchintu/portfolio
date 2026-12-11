@@ -2,7 +2,8 @@
 
 import { CircleAlert, Phone, Reply, Trash2, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/Alert";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { formatDateTime } from "@/lib/format";
 import { deleteContact, updateContactStatus } from "@/services/adminService";
 import { CONTACT_STATUS_LABELS, CONTACT_STATUSES, type ContactRequest, type ContactStatus } from "@/types/admin";
@@ -84,35 +85,26 @@ export function ContactDetailDialog({ contact, onClose, onStatusChanged, onDelet
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="m-0 ml-auto h-dvh max-h-none w-[min(36rem,100%)] max-w-none border-l border-rule bg-paper p-0 text-ink"
+      className="drawer max-w-drawer-wide"
     >
       {contact ? (
         <div className="flex h-full flex-col">
           <header className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 sm:px-6">
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.18em] text-accent">Enquiry</p>
+              <p className="eyebrow">Enquiry</p>
               <h2 id="contact-detail-heading" className="mt-1 truncate font-display text-xl font-semibold tracking-tight">
                 {contact.name}
               </h2>
               <p className="mt-1 text-sm text-muted">{formatDateTime(contact.created_at)}</p>
             </div>
-            <button
-              type="button"
-              onClick={close}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-ink/10"
-            >
+            <Button variant="subtle" size="icon" onClick={close}>
               <X aria-hidden="true" className="size-5" />
               <span className="sr-only">Close details</span>
-            </button>
+            </Button>
           </header>
 
           <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-6">
-            {error ? (
-              <p role="alert" className="mb-5 flex items-start gap-2 rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm">
-                <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-danger" />
-                {error}
-              </p>
-            ) : null}
+            {error ? <Alert className="mb-5">{error}</Alert> : null}
 
             <dl className="flex flex-col gap-4">
               <DetailRow label="Status">
@@ -150,7 +142,7 @@ export function ContactDetailDialog({ contact, onClose, onStatusChanged, onDelet
 
             <div className="mt-6">
               <h3 className="text-sm text-muted">Message</h3>
-              <p className="mt-2 whitespace-pre-wrap break-words rounded-2xl border border-rule bg-surface p-4 leading-relaxed">
+              <p className="mt-2 whitespace-pre-wrap break-words rounded-inset border border-rule bg-surface p-4 leading-relaxed">
                 {contact.message ?? <span className="italic text-muted">No message was included.</span>}
               </p>
             </div>
@@ -166,38 +158,27 @@ export function ContactDetailDialog({ contact, onClose, onStatusChanged, onDelet
 
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-rule px-5 py-4 sm:px-6">
             <div className="flex flex-wrap gap-2">
-              <a
-                href={`mailto:${contact.email}?subject=${encodeURIComponent(replySubject)}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-ink transition-colors hover:bg-ink"
-              >
+              <ButtonLink href={`mailto:${contact.email}?subject=${encodeURIComponent(replySubject)}`} size="sm">
                 <Reply aria-hidden="true" className="size-4" />
                 Reply
-              </a>
+              </ButtonLink>
               {contact.phone ? (
-                <a
-                  href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rule px-5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-                >
+                <ButtonLink href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} variant="secondary" size="sm">
                   <Phone aria-hidden="true" className="size-4" />
                   Call
-                </a>
+                </ButtonLink>
               ) : null}
             </div>
             <div className="flex items-center gap-2">
               {confirmingDelete ? (
-                <Button variant="ghost" onClick={() => setConfirmingDelete(false)} disabled={busy === "delete"} className="min-h-11 text-sm">
+                <Button variant="ghost" size="sm" onClick={() => setConfirmingDelete(false)} disabled={busy === "delete"}>
                   Cancel
                 </Button>
               ) : null}
-              <button
-                type="button"
-                onClick={remove}
-                disabled={busy !== null}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-danger/50 px-4 text-sm font-medium text-danger transition-colors hover:bg-danger/10 disabled:opacity-60"
-              >
+              <Button variant="danger" size="sm" onClick={remove} disabled={busy !== null}>
                 <Trash2 aria-hidden="true" className="size-4" />
                 {busy === "delete" ? "Deleting…" : confirmingDelete ? "Confirm delete" : "Delete"}
-              </button>
+              </Button>
             </div>
           </footer>
         </div>

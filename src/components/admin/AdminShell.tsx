@@ -4,6 +4,7 @@ import { BarChart3, ExternalLink, Inbox, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
+import { Button, buttonStyles } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { personal } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -74,17 +75,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#admin-main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-(--z-toast) focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:shadow-overlay"
       >
         Skip to content
       </a>
-      <header className="glass sticky top-0 z-30 border-b">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full bg-accent font-display text-sm font-bold text-accent-ink">
+      <header className="glass sticky top-0 z-(--z-sticky) border-b">
+        <div className="container-wide flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-bold text-accent-ink">
               {monogram}
             </span>
-            <div className="leading-tight">
+            <div className="min-w-0 leading-tight">
               <p className="font-display text-base font-semibold tracking-tight text-ink">Portfolio Admin</p>
               <p className="max-w-48 truncate text-xs text-muted sm:max-w-64">{email ?? "Signed in"}</p>
             </div>
@@ -94,25 +95,28 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <Link
               href="/"
               target="_blank"
-              className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/10 sm:w-auto sm:gap-2 sm:px-3"
+              rel="noopener noreferrer"
+              className={cn(buttonStyles({ variant: "subtle", size: "icon" }), "sm:w-auto sm:px-3 sm:text-sm")}
             >
               <ExternalLink aria-hidden="true" className="size-4" />
-              <span className="sr-only sm:not-sr-only sm:text-sm">View site</span>
+              <span className="sr-only sm:not-sr-only">View site</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </Link>
             <ThemeToggle />
-            <button
-              type="button"
+            <Button
+              variant="subtle"
+              size="icon"
               onClick={handleSignOut}
               disabled={signingOut}
-              className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/10 disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-3"
+              className="sm:w-auto sm:px-3 sm:text-sm"
             >
               <LogOut aria-hidden="true" className="size-4" />
-              <span className="sr-only sm:not-sr-only sm:text-sm">{signingOut ? "Signing out…" : "Sign out"}</span>
-            </button>
+              <span className="sr-only sm:not-sr-only">{signingOut ? "Signing out…" : "Sign out"}</span>
+            </Button>
           </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pb-3 sm:px-6">
+        <div className="container-wide flex flex-wrap items-center justify-between gap-3 pb-3">
           <nav aria-label="Admin">
             <ul className="flex gap-1">
               {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
@@ -139,7 +143,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="admin-main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <main id="admin-main" className="container-wide flex-1 py-8 sm:py-10">
         {children}
       </main>
     </div>

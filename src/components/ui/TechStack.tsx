@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import type { SkillGroup } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
+import { SkillBadge } from "./SkillBadge";
+import { ToggleChip } from "./ToggleChip";
 
 const ALL = "All";
 
@@ -19,20 +21,9 @@ export function TechStack({ groups }: { groups: SkillGroup[] }) {
     <div>
       <div role="group" aria-label="Filter technologies by category" className="flex flex-wrap gap-2">
         {[ALL, ...groups.map((g) => g.name)].map((name) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={active === name}
-            onClick={() => setActive(name)}
-            className={cn(
-              "min-h-10 rounded-full border px-4 text-sm transition-colors",
-              active === name
-                ? "border-accent bg-accent text-accent-ink"
-                : "border-rule text-muted hover:border-accent/60 hover:text-ink",
-            )}
-          >
+          <ToggleChip key={name} pressed={active === name} onClick={() => setActive(name)}>
             {name}
-          </button>
+          </ToggleChip>
         ))}
       </div>
 
@@ -47,20 +38,12 @@ export function TechStack({ groups }: { groups: SkillGroup[] }) {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 220, damping: 26 }}
               aria-label={group.name}
-              className={cn("card rounded-2xl p-5", visible.length === 1 && "md:col-span-2")}
+              className={cn("card pad-card-sm rounded-card", visible.length === 1 && "md:col-span-2")}
             >
-              <h4 className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{group.name}</h4>
+              <h4 className="eyebrow">{group.name}</h4>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <motion.li
-                    key={skill}
-                    whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.96 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className="cursor-default rounded-full border border-rule bg-paper/60 px-3 py-1 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
-                  >
-                    {skill}
-                  </motion.li>
+                  <SkillBadge key={skill} label={skill} />
                 ))}
               </ul>
             </motion.section>

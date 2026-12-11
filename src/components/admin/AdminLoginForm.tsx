@@ -1,8 +1,9 @@
 "use client";
 
-import { CircleAlert, LoaderCircle, LockKeyhole } from "lucide-react";
+import { LoaderCircle, LockKeyhole } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/FormField";
 import { signIn } from "@/services/adminService";
@@ -40,7 +41,7 @@ export function AdminLoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="card flex w-full flex-col gap-5 rounded-3xl p-6 sm:p-8" aria-busy={submitting}>
+    <form onSubmit={handleSubmit} noValidate className="card pad-card flex w-full flex-col gap-5 rounded-card" aria-busy={submitting}>
       <div className="flex flex-col items-start gap-3">
         <span className="grid size-12 place-items-center rounded-full bg-accent text-accent-ink">
           <LockKeyhole aria-hidden="true" className="size-5" />
@@ -51,12 +52,7 @@ export function AdminLoginForm() {
         </div>
       </div>
 
-      {error ? (
-        <p role="alert" className="flex items-start gap-2 rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-danger" />
-          {error}
-        </p>
-      ) : null}
+      {error ? <Alert>{error}</Alert> : null}
 
       <TextField
         id="admin-email"

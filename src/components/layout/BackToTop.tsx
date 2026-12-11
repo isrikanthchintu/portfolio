@@ -2,6 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { buttonStyles } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export function BackToTop() {
@@ -20,7 +21,8 @@ export function BackToTop() {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "fixed bottom-5 right-5 z-30 inline-flex size-12 items-center justify-center rounded-full border border-rule bg-surface text-ink transition-all hover:border-accent hover:text-accent",
+        buttonStyles({ variant: "secondary", size: "icon" }),
+        "fixed bottom-5 right-5 z-(--z-sticky) bg-surface shadow-raised sm:bottom-6 sm:right-6",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}
     >

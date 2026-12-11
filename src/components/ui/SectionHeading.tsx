@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
 interface SectionHeadingProps {
@@ -5,18 +6,19 @@ interface SectionHeadingProps {
   title: string;
   eyebrow: string;
   intro?: string;
+  size?: "default" | "lg";
 }
 
-export function SectionHeading({ id, title, eyebrow, intro }: SectionHeadingProps) {
+export function SectionHeading({ id, title, eyebrow, intro, size = "default" }: SectionHeadingProps) {
   return (
-    <Reveal as="header" className="mb-12 max-w-3xl md:mb-16">
-      <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+    <Reveal as="header" className="relative mb-12 max-w-3xl md:mb-16">
+      <p className="eyebrow mb-4 flex items-center gap-3">
         <span aria-hidden="true" className="h-px w-8 bg-accent" />
         {eyebrow}
       </p>
       <h2
         id={`${id}-heading`}
-        className="font-display text-[clamp(2.25rem,6vw,4.25rem)] font-bold leading-[1] tracking-[-0.03em] text-ink"
+        className={cn("font-display font-bold text-ink", size === "lg" ? "text-display-lg" : "text-display")}
       >
         {title}
       </h2>

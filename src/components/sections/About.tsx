@@ -19,8 +19,8 @@ export function About() {
       <SectionHeading id="about" eyebrow="About" title="About me" />
 
       <div className="grid gap-5 lg:grid-cols-6">
-        <Reveal className="card rounded-3xl p-7 sm:p-9 lg:col-span-4">
-          <div className="max-w-[62ch] space-y-5 text-lg leading-relaxed text-ink">
+        <Reveal className="card pad-card rounded-card lg:col-span-4">
+          <div className="max-w-prose space-y-5 text-lg leading-relaxed text-ink">
             {about.paragraphs.map((p, i) => (
               <p key={p.slice(0, 24)} className={i === 0 ? "" : "text-muted"}>
                 {p}
@@ -28,11 +28,11 @@ export function About() {
             ))}
           </div>
         </Reveal>
-        <Reveal effect="right" delay={100} className="card flex flex-col gap-6 rounded-3xl p-7 lg:col-span-2">
-          <div className="mx-auto w-full max-w-[16rem] pb-3 pr-3">
+        <Reveal effect="right" delay={100} className="card pad-card-sm flex flex-col gap-6 rounded-card md:flex-row md:items-center lg:col-span-2 lg:flex-col lg:items-stretch">
+          <div className="mx-auto w-full max-w-64 shrink-0 pb-3 pr-3 md:mx-0 md:w-56 lg:mx-auto lg:w-full">
             <ProfilePhoto variant="portrait" />
           </div>
-          <dl className="divide-y divide-rule border-y border-rule text-sm">
+          <dl className="min-w-0 flex-1 divide-y divide-rule border-y border-rule text-sm">
             {facts.map((f) => (
               <div key={f.term} className="py-3">
                 <dt className="text-xs uppercase tracking-wide text-muted">{f.term}</dt>
@@ -44,7 +44,7 @@ export function About() {
 
         {about.strengths.map((s, i) => (
           <Reveal key={s.title} delay={i * 90} className="lg:col-span-2">
-            <div className="card group h-full rounded-3xl p-6 transition-colors hover:border-accent/40">
+            <div className="card pad-card-sm h-full rounded-card transition-colors duration-300 hover:border-accent/40">
               <span className="font-display text-sm text-accent tnum">0{i + 1}</span>
               <h3 className="mt-3 font-display text-xl font-semibold text-ink">{s.title}</h3>
               <p className="mt-2 text-muted">{s.body}</p>
@@ -53,7 +53,7 @@ export function About() {
         ))}
       </div>
 
-      <div className="mt-24 grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
+      <div className="mt-20 grid gap-14 md:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
         <div>
           <Reveal as="h3" className="font-display text-3xl font-bold tracking-tight text-ink">
             Timeline
@@ -63,7 +63,7 @@ export function About() {
               <Reveal as="li" key={`${job.company}-${job.startDate}`} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[2.45rem] top-1.5 size-3 rounded-full bg-accent shadow-[0_0_0_5px_rgb(var(--accent-rgb)/0.15)]"
+                  className="absolute -left-[2.45rem] top-1.5 size-3 rounded-full bg-accent ring-4 ring-accent/15"
                 />
                 <p className="tnum text-sm text-accent">
                   <time dateTime={job.startDate}>{job.start}</time> –{" "}
@@ -109,7 +109,7 @@ export function About() {
             <TechStack groups={skillGroups} />
           </Reveal>
           <Reveal className="mt-12">
-            <h4 className="text-xs font-medium uppercase tracking-[0.18em] text-accent">Certifications</h4>
+            <h4 className="eyebrow">Certifications</h4>
             <ul aria-label="Certifications" className="mt-4 flex flex-wrap gap-2">
               {certifications.map((c) => (
                 <SkillBadge key={c.name} label={`${c.name} · ${c.issuer}`} />

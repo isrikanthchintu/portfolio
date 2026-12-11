@@ -7,6 +7,7 @@ import { AvailabilityPill, PointerGlow, ScrollCue } from "@/components/ui/HeroAc
 import { HeroOrb } from "@/components/ui/HeroOrb";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SplitText } from "@/components/ui/SplitText";
+import { trackAttributes } from "@/lib/tracking/events";
 
 const highlights = ["React.js", "Next.js", "JavaScript", "TypeScript", "Redux Toolkit", "REST APIs", "Tailwind CSS"];
 
@@ -24,16 +25,16 @@ export function Hero() {
         <HeroOrb />
       </div>
 
-      <div className="relative mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center px-5 pb-20 pt-24 sm:px-8">
+      <div className="container-page relative flex min-h-dvh flex-col justify-center pb-20 pt-24">
         <div className="rise" style={rise(0)}>
           <AvailabilityPill />
         </div>
 
         <h1 id="home-heading" className="mt-6 font-display text-ink">
-          <span className="block text-[clamp(2.75rem,min(11vw,12vh),8.5rem)] font-bold leading-[0.9] tracking-[-0.045em]">
+          <span className="block text-hero font-bold">
             <SplitText text={personal.shortName} />
           </span>
-          <span className="block text-[clamp(2.75rem,min(11vw,12vh),8.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-accent">
+          <span className="block text-hero font-bold text-accent">
             <SplitText text="Porandla" delay={0.15} />
           </span>
           <span className="rise mt-4 block text-lg font-medium tracking-tight text-muted sm:text-xl" style={rise(3)}>
@@ -75,7 +76,12 @@ export function Hero() {
               Contact me
             </ButtonLink>
           </Magnetic>
-          <ButtonLink href={personal.resumePath} download={personal.resumeFileName} variant="ghost">
+          <ButtonLink
+            href={personal.resumePath}
+            download={personal.resumeFileName}
+            variant="ghost"
+            {...trackAttributes("resume_download", { location: "hero" })}
+          >
             <Download aria-hidden="true" className="size-4" />
             Resume
           </ButtonLink>
@@ -95,6 +101,7 @@ export function Hero() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
+              {...trackAttributes("outbound_social_click", { platform: s.kind, location: "hero" })}
               className="inline-flex min-h-9 items-center gap-1.5 transition-colors hover:text-accent"
             >
               <BrandIcon kind={s.kind} className="size-4" />

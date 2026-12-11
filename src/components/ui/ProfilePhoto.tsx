@@ -21,7 +21,7 @@ export function ProfilePhoto({ variant, priority = false, className }: ProfilePh
 
   const frame = isAvatar
     ? "size-20 rounded-full sm:size-24"
-    : "aspect-square w-full rounded-2xl";
+    : "aspect-square w-full rounded-inset";
 
   const content = photo ? (
     <Image
@@ -51,15 +51,15 @@ export function ProfilePhoto({ variant, priority = false, className }: ProfilePh
         <span
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 -z-10 translate-x-3 translate-y-3 rounded-2xl border-2 border-accent/60",
+            "absolute inset-0 -z-10 translate-x-3 translate-y-3 rounded-inset border-2 border-accent/60",
             "transition-transform duration-300 ease-out group-hover/photo:translate-x-4 group-hover/photo:translate-y-4",
           )}
         />
       )}
       <div
         className={cn(
-          "overflow-hidden border border-rule bg-surface shadow-sm ring-4 ring-paper",
-          "transition-[transform,box-shadow] duration-300 ease-out group-hover/photo:-translate-y-1 group-hover/photo:shadow-lg",
+          "overflow-hidden border border-rule bg-surface shadow-raised ring-4 ring-paper",
+          "transition-[transform,box-shadow] duration-300 ease-out group-hover/photo:-translate-y-1 group-hover/photo:shadow-overlay",
           frame,
         )}
       >

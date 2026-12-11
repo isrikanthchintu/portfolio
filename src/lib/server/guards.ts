@@ -1,8 +1,9 @@
 import "server-only";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { unstable_rethrow } from "next/navigation";
-import { ConfigError, getRateLimitSecret } from "./env";
+import { ConfigError, getRateLimitSecret, hasRateLimitSecret, isSupabaseConfigured } from "./env";
 import { getClientIp, isSameOrigin, jsonError } from "./http";
+import { memoryRateLimitSecret, memoryRateLimitStore } from "./memoryRateLimit";
 import { consumeRateLimit, type RateLimitRule, type RateLimitStore } from "./rateLimit";
 import { createSessionClient, getServiceClient } from "./supabase";
 
@@ -23,8 +24,13 @@ export function rejectCrossOrigin(request: Request): Response | null {
   return isSameOrigin(request) ? null : jsonError(403, "forbidden_origin", "Cross-origin requests are not allowed.");
 }
 
-export async function enforceRateLimit(request: Request, rule: RateLimitRule): Promise<Response | null> {
-  const result = await consumeRateLimit(supabaseRateLimitStore(), rule, getClientIp(request), getRateLimitSecret());
+export async function enforceRateLimit(
+  request: Request,
+  rule: RateLimitRule,
+  store: RateLimitStore = supabaseRateLimitStore(),
+  secret: string = getRateLimitSecret(),
+): Promise<Response | null> {
+  const result = await consumeRateLimit(store, rule, getClientIp(request), secret);
   if (result.allowed) return null;
 
   return jsonError(
@@ -34,6 +40,15 @@ export async function enforceRateLimit(request: Request, rule: RateLimitRule): P
     { retryAfterSeconds: result.retryAfterSeconds },
     { "Retry-After": String(result.retryAfterSeconds) },
   );
+}
+
+export function enforceMemoryRateLimit(request: Request, rule: RateLimitRule): Promise<Response | null> {
+  return enforceRateLimit(request, rule, memoryRateLimitStore, memoryRateLimitSecret);
+}
+
+export function enforceSharedRateLimit(request: Request, rule: RateLimitRule): Promise<Response | null> {
+  if (isSupabaseConfigured() && hasRateLimitSecret()) return enforceRateLimit(request, rule);
+  return enforceMemoryRateLimit(request, rule);
 }
 
 export type AdminContext = { supabase: SupabaseClient; user: User };

@@ -12,7 +12,7 @@ interface StatTileProps {
 
 export function StatTile({ label, value, caption, icon: Icon, emphasis = false }: StatTileProps) {
   return (
-    <div className={cn("card flex min-w-0 flex-col gap-3 rounded-3xl p-5", emphasis && "border-accent/40")}>
+    <div className={cn("card pad-card-sm flex min-w-0 flex-col gap-3 rounded-card", emphasis && "border-accent/40")}>
       <div className="flex items-center justify-between gap-2">
         <p className="truncate text-sm text-muted">{label}</p>
         <span
@@ -24,7 +24,7 @@ export function StatTile({ label, value, caption, icon: Icon, emphasis = false }
           <Icon aria-hidden="true" className="size-4" />
         </span>
       </div>
-      <p className="text-3xl font-semibold tracking-tight text-ink sm:text-[2rem]">{formatCount(value)}</p>
+      <p className="tnum font-display text-3xl font-semibold tracking-tight text-ink">{formatCount(value)}</p>
       {caption ? <p className="text-xs text-muted">{caption}</p> : null}
     </div>
   );

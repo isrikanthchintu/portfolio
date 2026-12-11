@@ -2,8 +2,8 @@ import { CircleAlert } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-const controlBase =
-  "w-full rounded-2xl border bg-surface px-4 text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60";
+export const controlStyles =
+  "w-full border bg-surface text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60";
 
 interface FieldShellProps {
   id: string;
@@ -65,7 +65,7 @@ export function TextField({ id, label, hint, error, required, className, fieldCl
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={fieldDescribedBy(id, hint, error)}
-        className={cn(controlBase, "min-h-12", error ? "border-danger" : "border-rule", className)}
+        className={cn(controlStyles, "min-h-12 rounded-inset px-4", error ? "border-danger" : "border-rule", className)}
         {...rest}
       />
     </FieldShell>
@@ -88,7 +88,7 @@ export function TextAreaField({ id, label, hint, error, required, className, fie
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={fieldDescribedBy(id, hint, error)}
-        className={cn(controlBase, "min-h-36 resize-y py-3", error ? "border-danger" : "border-rule", className)}
+        className={cn(controlStyles, "resize-y rounded-inset px-4 py-3", error ? "border-danger" : "border-rule", className)}
         {...rest}
       />
     </FieldShell>

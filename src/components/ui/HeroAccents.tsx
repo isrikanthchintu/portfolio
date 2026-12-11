@@ -7,7 +7,7 @@ import { ScrambleText } from "./ScrambleText";
 
 export function AvailabilityPill() {
   return (
-    <span className="glass inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink">
+    <span className="glass inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase tracking-label text-ink">
       <span className="relative flex size-2">
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-70" />
         <span className="relative inline-flex size-2 rounded-full bg-accent" />
@@ -59,7 +59,7 @@ export function ScrollCue() {
   return (
     <a
       href="#projects"
-      className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-muted transition-colors hover:text-ink md:flex"
+      className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-2xs uppercase tracking-label text-muted transition-colors hover:text-ink md:flex"
     >
       Scroll
       <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>

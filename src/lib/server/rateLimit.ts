@@ -21,6 +21,8 @@ export const RATE_LIMITS = {
   contact: { scope: "contact", limit: 5, windowSeconds: 60 * 60 },
   analytics: { scope: "analytics", limit: 60, windowSeconds: 60 },
   adminLogin: { scope: "admin-login", limit: 10, windowSeconds: 15 * 60 },
+  track: { scope: "track", limit: 120, windowSeconds: 60 },
+  inquiry: { scope: "inquiry", limit: 5, windowSeconds: 60 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
 
 export function windowStartFor(nowMs: number, windowSeconds: number): Date {

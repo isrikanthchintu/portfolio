@@ -43,6 +43,40 @@ export function getRateLimitSecret(): string {
   return secret;
 }
 
+export function isSupabaseConfigured(): boolean {
+  return Boolean(optional("SUPABASE_URL") && optional("SUPABASE_SERVICE_ROLE_KEY"));
+}
+
+export function hasRateLimitSecret(): boolean {
+  return (optional("RATE_LIMIT_SECRET")?.length ?? 0) >= 32;
+}
+
+function webhookUrl(name: string): string | null {
+  const value = optional(name);
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.protocol === "https:" || (url.protocol === "http:" && isLocal)) return url.toString();
+  } catch {
+    return null;
+  }
+  console.error(`[env] ignoring ${name}: it must be an https URL`);
+  return null;
+}
+
+export function getLeadWebhookConfig() {
+  return {
+    discord: webhookUrl("DISCORD_WEBHOOK_URL"),
+    slack: webhookUrl("SLACK_WEBHOOK_URL"),
+    generic: webhookUrl("LEAD_WEBHOOK_URL"),
+  };
+}
+
+export function getEventsWebhookUrl(): string | null {
+  return webhookUrl("EVENTS_WEBHOOK_URL");
+}
+
 export function getAnalyticsTimeZone(): string {
   const configured = optional("ANALYTICS_TIME_ZONE");
   return configured && isValidTimeZone(configured) ? configured : DEFAULT_TIME_ZONE;

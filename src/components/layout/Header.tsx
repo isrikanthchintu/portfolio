@@ -4,7 +4,9 @@ import { Download } from "lucide-react";
 import { LayoutGroup, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useState } from "react";
 import { navItems, personal } from "@/data/portfolio";
+import { trackAttributes } from "@/lib/tracking/events";
 import { cn } from "@/lib/utils";
+import { ButtonLink } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MobileNavigation } from "./MobileNavigation";
 import { useActiveSection } from "./useActiveSection";
@@ -30,18 +32,18 @@ export function Header() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="accent-bar fixed inset-x-0 top-0 z-50 h-0.5 origin-left"
+        className="accent-bar fixed inset-x-0 top-0 z-(--z-progress) h-0.5 origin-left"
       />
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-4 sm:px-6">
+      <header className="container-page pointer-events-none fixed inset-x-0 top-0 z-(--z-header) pt-4">
         <a
           href="#main"
-          className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
+          className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-(--z-toast) focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:shadow-overlay"
         >
           Skip to content
         </a>
         <div
           className={cn(
-            "pointer-events-auto mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 rounded-full border pl-2 pr-2 sm:px-2 transition-[background-color,border-color,backdrop-filter] duration-300",
+            "pointer-events-auto -mx-2 flex h-14 items-center justify-between gap-3 rounded-full border px-2 transition-[background-color,border-color,backdrop-filter] duration-300",
             scrolled ? "glass border-rule" : "border-transparent bg-transparent",
           )}
         >
@@ -85,14 +87,17 @@ export function Header() {
 
           <div className="flex items-center gap-1">
             <ThemeToggle />
-            <a
+            <ButtonLink
               href={personal.resumePath}
               download={personal.resumeFileName}
-              className="hidden min-h-10 items-center gap-2 rounded-full border border-rule px-4 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:inline-flex"
+              variant="secondary"
+              size="sm"
+              {...trackAttributes("resume_download", { location: "header" })}
+              className="max-sm:hidden"
             >
               <Download aria-hidden="true" className="size-4" />
               Resume
-            </a>
+            </ButtonLink>
             <MobileNavigation active={active} />
           </div>
         </div>

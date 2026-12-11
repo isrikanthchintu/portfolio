@@ -60,70 +60,72 @@ export function LineItemsDemo() {
   }
 
   return (
-    <figure className="glass w-full rounded-xl border">
+    <figure className="glass w-full rounded-inset border">
       <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
         <p className="font-display text-base font-semibold text-ink">Invoice line items</p>
         <button
           type="button"
           onClick={reset}
           disabled={!edited}
-          className="min-h-9 rounded px-2 text-sm text-accent underline-offset-4 hover:underline disabled:cursor-default disabled:text-muted disabled:no-underline"
+          className="min-h-10 rounded-control px-2 text-sm text-accent underline-offset-4 hover:underline disabled:cursor-default disabled:text-muted disabled:no-underline"
         >
           Reset
         </button>
       </div>
 
-      <div role="table" aria-label="Invoice line items" className="tnum text-sm">
-        <div role="rowgroup">
-          <div
-            role="row"
-            className="grid grid-cols-[1fr_4.25rem_6.5rem] gap-3 border-b border-rule px-4 py-2 text-muted sm:grid-cols-[1fr_4.75rem_7.5rem] sm:px-5"
-          >
-            <span role="columnheader">Item</span>
-            <span role="columnheader" className="text-center">Qty</span>
-            <span role="columnheader" className="text-right">Amount</span>
+      <div className="overflow-x-auto">
+        <div role="table" aria-label="Invoice line items" className="tnum min-w-68 text-sm">
+          <div role="rowgroup">
+            <div
+              role="row"
+              className="grid grid-cols-[1fr_3.75rem_6rem] gap-2 border-b border-rule px-4 py-2 text-muted sm:grid-cols-[1fr_4.75rem_7.5rem] sm:gap-3 sm:px-5"
+            >
+              <span role="columnheader">Item</span>
+              <span role="columnheader" className="text-center">Qty</span>
+              <span role="columnheader" className="text-right">Amount</span>
+            </div>
           </div>
-        </div>
-        <div role="rowgroup">
-          {rows.map((row) => {
-            const q = parseQty(row.qty);
-            const inputId = `${baseId}-${row.id}`;
-            const errorId = `${inputId}-error`;
-            return (
-              <div
-                role="row"
-                key={row.id}
-                className="grid grid-cols-[1fr_4.25rem_6.5rem] items-start gap-3 border-b border-rule px-4 py-3 sm:grid-cols-[1fr_4.75rem_7.5rem] sm:px-5"
-              >
-                <div role="cell" className="min-w-0">
-                  <label htmlFor={inputId} className="block leading-snug text-ink">
-                    {row.item}
-                  </label>
-                  <span className="text-xs text-muted">{inr.format(row.rate)} each</span>
-                  {q === null ? (
-                    <p id={errorId} className="mt-1 text-xs text-danger">
-                      Enter a whole number, 0 to 9999.
-                    </p>
-                  ) : null}
+          <div role="rowgroup">
+            {rows.map((row) => {
+              const q = parseQty(row.qty);
+              const inputId = `${baseId}-${row.id}`;
+              const errorId = `${inputId}-error`;
+              return (
+                <div
+                  role="row"
+                  key={row.id}
+                  className="grid grid-cols-[1fr_3.75rem_6rem] items-start gap-2 border-b border-rule px-4 py-3 sm:grid-cols-[1fr_4.75rem_7.5rem] sm:gap-3 sm:px-5"
+                >
+                  <div role="cell" className="min-w-0">
+                    <label htmlFor={inputId} className="block leading-snug text-ink">
+                      {row.item}
+                    </label>
+                    <span className="text-xs text-muted">{inr.format(row.rate)} each</span>
+                    {q === null ? (
+                      <p id={errorId} className="mt-1 text-xs text-danger">
+                        Enter a whole number, 0 to 9999.
+                      </p>
+                    ) : null}
+                  </div>
+                  <div role="cell">
+                    <input
+                      id={inputId}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      value={row.qty}
+                      onChange={(e) => update(row.id, e.target.value)}
+                      aria-invalid={q === null}
+                      aria-describedby={q === null ? errorId : undefined}
+                      className="h-10 w-full rounded-control border border-rule bg-paper text-center text-base text-ink transition-[border-color,box-shadow] focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-danger"
+                    />
+                  </div>
+                  <div role="cell" className="pt-2 text-right text-ink">
+                    {q === null ? <span className="text-muted">—</span> : inr.format(q * row.rate)}
+                  </div>
                 </div>
-                <div role="cell">
-                  <input
-                    id={inputId}
-                    inputMode="numeric"
-                    autoComplete="off"
-                    value={row.qty}
-                    onChange={(e) => update(row.id, e.target.value)}
-                    aria-invalid={q === null}
-                    aria-describedby={q === null ? errorId : undefined}
-                    className="h-10 w-full rounded border border-rule bg-paper text-center text-base text-ink outline-none transition-colors focus:border-accent aria-[invalid=true]:border-danger"
-                  />
-                </div>
-                <div role="cell" className="pt-2 text-right text-ink">
-                  {q === null ? <span className="text-muted">—</span> : inr.format(q * row.rate)}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -141,7 +143,7 @@ export function LineItemsDemo() {
           <dd aria-live="polite" aria-atomic="true">
             <span
               key={edited ? totals.total : "initial"}
-              className={`${edited ? "marked" : ""} rounded px-1 font-display text-lg font-semibold`}
+              className={`${edited ? "marked" : ""} rounded-control px-1 font-display text-lg font-semibold`}
             >
               {inr.format(totals.total)}
             </span>

@@ -20,7 +20,7 @@ export function ErrorState({ message, onRetry, className }: { message: string; o
       </span>
       <p className="max-w-sm text-sm text-ink">{message}</p>
       {onRetry ? (
-        <Button variant="secondary" onClick={onRetry} className="min-h-10 px-4 text-sm">
+        <Button variant="secondary" size="sm" onClick={onRetry}>
           <RotateCw aria-hidden="true" className="size-4" />
           Try again
         </Button>

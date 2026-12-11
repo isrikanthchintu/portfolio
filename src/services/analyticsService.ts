@@ -35,7 +35,7 @@ function randomUuid(): string {
 
 let ephemeralVisitorId: string | null = null;
 
-function getVisitorId(): string {
+export function getVisitorId(): string {
   const stored = readStorage(VISITOR_ID_KEY);
   if (stored) return stored;
   const created = ephemeralVisitorId ?? randomUuid();

@@ -22,7 +22,7 @@ export function Toaster() {
   return (
     <section
       aria-label="Notifications"
-      className="pointer-events-none fixed inset-x-3 top-22 z-50 sm:inset-x-auto sm:right-6 sm:w-96"
+      className="pointer-events-none fixed inset-x-3 top-22 z-(--z-toast) sm:inset-x-auto sm:right-6 sm:w-96"
     >
       <ol className="flex flex-col gap-3">
         <AnimatePresence initial={false}>
@@ -76,14 +76,14 @@ function ToastCard({ toast }: { toast: ToastItem }) {
       onFocus={() => setFocused(true)}
       onBlur={handleBlur}
       className={cn(
-        "flex items-start gap-3 rounded-2xl border bg-surface p-4 shadow-xl shadow-black/20",
+        "flex items-start gap-3 rounded-inset border bg-surface p-4 shadow-overlay",
         isError ? "border-danger/40" : "border-rule",
       )}
     >
       <span
         className={cn(
           "grid size-9 shrink-0 place-items-center rounded-full",
-          isError ? "bg-danger/10 text-danger" : "bg-accent-soft text-accent",
+          isError ? "bg-danger/10 text-danger" : "bg-success/10 text-success",
         )}
       >
         <Icon aria-hidden="true" className="size-5" />
@@ -96,7 +96,7 @@ function ToastCard({ toast }: { toast: ToastItem }) {
         type="button"
         onClick={() => dismissToast(toast.id)}
         aria-label="Dismiss notification"
-        className="-m-1 grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+        className="-m-1 grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-ink/10 hover:text-ink"
       >
         <X aria-hidden="true" className="size-4" />
       </button>
